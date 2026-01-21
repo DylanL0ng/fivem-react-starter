@@ -1,5 +1,6 @@
 import { createRoute, Link } from '@tanstack/react-router'
 import { rootRoute } from './__root'
+import { Button } from "@/components/ui/button"
 
 export const indexRoute = createRoute({
     getParentRoute: () => rootRoute,
@@ -13,12 +14,11 @@ export const indexRoute = createRoute({
                 </p>
 
                 <div className="flex gap-4">
-                    <Link
-                        to="/settings"
-                        className="flex-1 inline-flex items-center justify-center rounded-xl text-sm font-bold transition-all hover:scale-105 active:scale-95 bg-white text-black h-12 px-6 shadow-lg shadow-white/5"
-                    >
-                        Go to Settings
-                    </Link>
+                    <Button asChild className="flex-1 rounded-xl font-bold h-12 shadow-lg shadow-white/5 cursor-pointer">
+                        <Link to="/settings">
+                            Go to Settings
+                        </Link>
+                    </Button>
                 </div>
             </div>
         </div>
