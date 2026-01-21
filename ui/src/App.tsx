@@ -28,34 +28,17 @@ function App() {
     if (!visible) return null
 
     return (
-        <div style={{
-            width: '100vw',
-            height: '100vh',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: 'white',
-            backgroundColor: 'rgba(0, 0, 0, 0.5)'
-        }}>
-            <div style={{
-                padding: '2rem',
-                backgroundColor: 'rgba(30, 30, 30, 0.8)',
-                borderRadius: '1rem',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
-                textAlign: 'center'
-            }}>
-                <h1>FiveM React Starter - Base</h1>
-                <p>Welcome to your FiveM React NUI.</p>
-                <pre style={{
-                    backgroundColor: 'rgba(0, 0, 0, 0.2)',
-                    padding: '1rem',
-                    borderRadius: '0.5rem',
-                    textAlign: 'left',
-                    maxHeight: '200px',
-                    overflow: 'auto'
-                }}>
-                    {JSON.stringify(data, null, 2)}
-                </pre>
+        <div className="w-screen h-screen flex items-center justify-center text-white bg-black/50 font-sans">
+            <div className="p-8 bg-neutral-800/80 rounded-[2rem] border border-white/10 shadow-2xl backdrop-blur-xl text-center max-w-md w-full">
+                <h1 className="text-4xl font-black tracking-tighter mb-4 uppercase">FiveM React + Tailwind</h1>
+                <p className="text-neutral-400 text-sm leading-relaxed mb-6">
+                    This variant uses Tailwind CSS for styling.
+                </p>
+                <div className="bg-black/20 p-4 rounded-xl text-left text-xs overflow-auto max-h-48">
+                    <pre>
+                        {JSON.stringify(data, null, 2)}
+                    </pre>
+                </div>
             </div>
         </div>
     )
