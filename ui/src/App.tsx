@@ -1,7 +1,8 @@
+import { createRootRoute, createRoute, createRouter, Outlet, Link } from '@tanstack/react-router'
 import React, { useState, useEffect } from 'react'
 import { useNuiEvent, fetchNui } from './utils/nui'
 
-function App() {
+const Root = () => {
     const [visible, setVisible] = useState(false)
     const [data, setData] = useState<any>(null)
 
@@ -42,23 +43,67 @@ function App() {
                 backgroundColor: 'rgba(30, 30, 30, 0.8)',
                 borderRadius: '1rem',
                 border: '1px solid rgba(255, 255, 255, 0.1)',
-                textAlign: 'center'
+                textAlign: 'center',
+                minWidth: '300px'
             }}>
-                <h1>FiveM React Starter - Base</h1>
-                <p>Welcome to your FiveM React NUI.</p>
-                <pre style={{
-                    backgroundColor: 'rgba(0, 0, 0, 0.2)',
-                    padding: '1rem',
-                    borderRadius: '0.5rem',
-                    textAlign: 'left',
-                    maxHeight: '200px',
-                    overflow: 'auto'
-                }}>
-                    {JSON.stringify(data, null, 2)}
-                </pre>
+                <nav style={{ marginBottom: '1rem', display: 'flex', gap: '1rem', justifyContent: 'center' }}>
+                    <Link to="/" style={{ color: 'white', textDecoration: 'none' }} activeProps={{ style: { fontWeight: 'bold', textDecoration: 'underline' } }}>Home</Link>
+                    <Link to="/about" style={{ color: 'white', textDecoration: 'none' }} activeProps={{ style: { fontWeight: 'bold', textDecoration: 'underline' } }}>About</Link>
+                </nav>
+                <hr style={{ borderColor: 'rgba(255, 255, 255, 0.1)', marginBottom: '1rem' }} />
+                <Outlet context={{ data }} />
             </div>
         </div>
     )
 }
 
-export default App
+const rootRoute = createRootRoute({
+    component: Root,
+})
+
+const indexRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: '/',
+    component: function Index() {
+        const { data } = rootRoute.useContext()
+        return (
+            <div>
+                <h1>Home Page</h1>
+                <p>Welcome to the Router Branch!</p>
+                <pre style={{
+                    backgroundColor: 'rgba(0, 0, 0, 0.2)',
+                    padding: '1rem',
+                    borderRadius: '0.5rem',
+                    textAlign: 'left',
+                    maxHeight: '150px',
+                    overflow: 'auto'
+                }}>
+                    {JSON.stringify(data, null, 2)}
+                </pre>
+            </div>
+        )
+    },
+})
+
+const aboutRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: '/about',
+    component: function About() {
+        return (
+            <div>
+                <h1>About Page</h1>
+                <p>This demonstrates type-safe routing.</p>
+            </div>
+        )
+    },
+})
+
+const routeTree = rootRoute.addChildren([indexRoute, aboutRoute])
+
+export const router = createRouter({ routeTree })
+
+declare module '@tanstack/react-router' {
+    interface Register {
+        router: typeof router
+    }
+}
