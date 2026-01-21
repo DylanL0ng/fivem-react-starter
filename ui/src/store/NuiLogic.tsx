@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
-import { useNuiEvent } from '@/utils/nui'
-import { useGlobalStore } from '@/store/useGlobalStore'
+import { useNuiEvent, fetchNui } from '../utils/nui'
+import { useGlobalStore } from './useGlobalStore'
 
 export const NuiLogic = () => {
     const setVisible = useGlobalStore((state) => state.setVisible)
@@ -21,10 +21,7 @@ export const NuiLogic = () => {
         const handleKeyDown = (e: KeyboardEvent) => {
             if (e.key === 'Escape') {
                 setVisible(false)
-                fetch(`https://${(window as any).GetParentResourceName?.() || 'fivem-resource'}/close`, {
-                    method: 'POST',
-                    body: JSON.stringify({})
-                })
+                fetchNui('close')
             }
         }
 
