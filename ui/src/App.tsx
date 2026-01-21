@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { useNuiEvent } from './utils/nui'
+import { useNuiEvent, fetchNui } from './utils/nui'
 
 function App() {
     const [visible, setVisible] = useState(false)
@@ -17,10 +17,7 @@ function App() {
         const handleKeyDown = (e: KeyboardEvent) => {
             if (e.key === 'Escape') {
                 setVisible(false)
-                fetch(`https://${(window as any).GetParentResourceName?.() || 'fivem-resource'}/close`, {
-                    method: 'POST',
-                    body: JSON.stringify({})
-                })
+                fetchNui('close')
             }
         }
 
@@ -38,18 +35,27 @@ function App() {
             alignItems: 'center',
             justifyContent: 'center',
             color: 'white',
-            backgroundColor: 'rgba(0,0,0,0.5)',
-            fontFamily: 'sans-serif'
+            backgroundColor: 'rgba(0, 0, 0, 0.5)'
         }}>
             <div style={{
                 padding: '2rem',
-                backgroundColor: '#1f2937',
+                backgroundColor: 'rgba(30, 30, 30, 0.8)',
                 borderRadius: '1rem',
+                border: '1px solid rgba(255, 255, 255, 0.1)',
                 textAlign: 'center'
             }}>
-                <h1>FiveM React Base</h1>
-                <p>This is the base template with no extra features.</p>
-                <pre>{JSON.stringify(data, null, 2)}</pre>
+                <h1>FiveM React Starter - Base</h1>
+                <p>Welcome to your FiveM React NUI.</p>
+                <pre style={{
+                    backgroundColor: 'rgba(0, 0, 0, 0.2)',
+                    padding: '1rem',
+                    borderRadius: '0.5rem',
+                    textAlign: 'left',
+                    maxHeight: '200px',
+                    overflow: 'auto'
+                }}>
+                    {JSON.stringify(data, null, 2)}
+                </pre>
             </div>
         </div>
     )
